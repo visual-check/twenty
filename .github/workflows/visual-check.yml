@@ -1,0 +1,45 @@
+name: Visual check
+
+on:
+  pull_request:
+  push:
+    branches: [visual-check-trial]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      REACT_APP_SERVER_BASE_URL: http://localhost:3000
+      VISUAL_CHECK_BUILD: 'true'
+      NX_DAEMON: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: yarn install --immutable
+      - run: npx nx reset:env twenty-front
+      - name: Build Storybook
+        run: |
+          /usr/bin/time -v npx nx storybook:build twenty-front --skip-nx-cache 2> >(tee "$RUNNER_TEMP/time.txt" >&2)
+          grep -E "Elapsed|Maximum resident" "$RUNNER_TEMP/time.txt"
+          mv packages/twenty-front/storybook-static "$RUNNER_TEMP/storybook-static"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-static
+          path: ${{ runner.temp }}/storybook-static
+
+  visual-check:
+    needs: build
+    uses: visual-check/action/.github/workflows/test.yml@v1
+    with:
+      shards: 6
+      artifact: storybook-static
+      setup: |
+        yarn install --immutable
+        node_modules/.bin/http-server "$RUNNER_TEMP/storybook-static" -p 6006 -a 127.0.0.1 --silent &
+        timeout 60 bash -c 'until curl -sf http://127.0.0.1:6006/index.json > /dev/null; do sleep 1; done'
