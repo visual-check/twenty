@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { CommandMenuComponentInstanceContext } from '@/command-menu/states/contexts/CommandMenuComponentInstanceContext';
 import { CommandMenuContext } from '@/command-menu-item/contexts/CommandMenuContext';
 import { CommandMenuContextProvider } from '@/command-menu-item/contexts/CommandMenuContextProvider';
@@ -531,4 +533,30 @@ export const IgnoreNonSubmitKeys: Story = {
     ).toBeVisible();
     await expect(createCompanyRequest).not.toHaveBeenCalled();
   },
+};
+
+// visual-check per-story options
+SubmitWithButton.parameters = {
+  ...SubmitWithButton.parameters,
+  ...visualCheck({ disable: true }),
+};
+RetryAfterFailedCreation.parameters = {
+  ...RetryAfterFailedCreation.parameters,
+  ...visualCheck({ disable: true }),
+};
+CreateCompanyFromTaskPage.parameters = {
+  ...CreateCompanyFromTaskPage.parameters,
+  ...visualCheck({ allowOverflow: true }),
+};
+CreateCompanyWithoutObjectContext.parameters = {
+  ...CreateCompanyWithoutObjectContext.parameters,
+  ...visualCheck({ allowOverflow: true }),
+};
+SubmitWithCommandEnter.parameters = {
+  ...SubmitWithCommandEnter.parameters,
+  ...visualCheck({ disable: true }),
+};
+SubmitWithControlEnter.parameters = {
+  ...SubmitWithControlEnter.parameters,
+  ...visualCheck({ disable: true }),
 };

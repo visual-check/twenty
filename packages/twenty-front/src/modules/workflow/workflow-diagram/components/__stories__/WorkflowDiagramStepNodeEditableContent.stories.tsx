@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { WorkflowVisualizerComponentInstanceContext } from '@/workflow/workflow-diagram/states/contexts/WorkflowVisualizerComponentInstanceContext';
@@ -213,4 +215,10 @@ export const Catalog: CatalogStory<
     expect(args.onChangeNode).not.toHaveBeenCalled();
     expect(args.onDelete).not.toHaveBeenCalled();
   },
+};
+
+// visual-check per-story options
+Catalog.parameters = {
+  ...Catalog.parameters,
+  ...visualCheck({ allowOverflow: true }),
 };

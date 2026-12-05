@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { GraphWidgetTestWrapper } from '@/page-layout/widgets/graph/__tests__/GraphWidgetTestWrapper';
@@ -953,4 +955,10 @@ export const Catalog: Story = {
       />
     </Container>
   ),
+};
+
+// visual-check per-story options
+Catalog.parameters = {
+  ...Catalog.parameters,
+  ...visualCheck({ allowOverflow: true }),
 };

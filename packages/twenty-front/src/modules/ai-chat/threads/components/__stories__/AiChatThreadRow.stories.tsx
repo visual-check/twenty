@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
@@ -394,4 +396,10 @@ export const Done: Story = {
     await expect(onReopen).toHaveBeenCalledTimes(1);
     await expect(args.onClick).not.toHaveBeenCalled();
   },
+};
+
+// visual-check per-story options
+CompactSnoozed.parameters = {
+  ...CompactSnoozed.parameters,
+  ...visualCheck({ disable: true }),
 };

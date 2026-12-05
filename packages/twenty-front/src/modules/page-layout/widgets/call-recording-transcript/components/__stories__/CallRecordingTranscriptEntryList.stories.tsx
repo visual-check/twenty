@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { CallRecordingTranscriptEntryList } from '@/page-layout/widgets/call-recording-transcript/components/CallRecordingTranscriptEntryList';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { within } from 'storybook/test';
@@ -88,4 +90,10 @@ export const WithLongUnbrokenToken: Story = {
 
     await canvas.findByText(/very-long-subdomain/);
   },
+};
+
+// visual-check per-story options
+WithLongUnbrokenToken.parameters = {
+  ...WithLongUnbrokenToken.parameters,
+  ...visualCheck({ allowOverflow: true }),
 };

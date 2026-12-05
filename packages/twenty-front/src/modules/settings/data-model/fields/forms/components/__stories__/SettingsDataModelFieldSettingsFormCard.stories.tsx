@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
@@ -172,4 +174,10 @@ export const WithSelectForm: Story = {
       ).not.toBeInTheDocument(),
     );
   },
+};
+
+// visual-check per-story options
+WithRelationForm.parameters = {
+  ...WithRelationForm.parameters,
+  ...visualCheck({ disable: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { HttpResponse, delay, graphql, http } from 'msw';
 import { expect, userEvent, within } from 'storybook/test';
@@ -402,4 +404,14 @@ export const ImportingAccountShowsLiveProgress: Story = {
 
     expect(await canvas.findByText('Importing 43%')).toBeVisible();
   },
+};
+
+// visual-check per-story options
+AddAccountStartsTheProviderSignIn.parameters = {
+  ...AddAccountStartsTheProviderSignIn.parameters,
+  ...visualCheck({ disable: true }),
+};
+ReconnectReturnsToTheAppPage.parameters = {
+  ...ReconnectReturnsToTheAppPage.parameters,
+  ...visualCheck({ disable: true }),
 };

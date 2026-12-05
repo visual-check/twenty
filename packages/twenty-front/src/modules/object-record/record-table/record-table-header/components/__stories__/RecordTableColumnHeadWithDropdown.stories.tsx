@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { RecordFieldColumnsProvider } from '@/object-record/record-column-scope/components/RecordFieldColumnsProvider';
 import { currentRecordFieldsComponentState } from '@/object-record/record-field/states/currentRecordFieldsComponentState';
@@ -316,4 +318,14 @@ export const SummaryColumnMenu: Story = {
     ]);
     await userEvent.keyboard('{Escape}');
   },
+};
+
+// visual-check per-story options
+KeyboardMoveAndDismiss.parameters = {
+  ...KeyboardMoveAndDismiss.parameters,
+  ...visualCheck({ disable: true }),
+};
+SummaryColumnMenu.parameters = {
+  ...SummaryColumnMenu.parameters,
+  ...visualCheck({ disable: true }),
 };

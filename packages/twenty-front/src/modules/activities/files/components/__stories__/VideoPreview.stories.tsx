@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { delay, http } from 'msw';
 import { expect, fireEvent, within } from 'storybook/test';
@@ -63,4 +65,10 @@ export const LoadFailureWithoutDownloadPermission: Story = {
     expect(await canvas.findByText('Preview Not Available')).toBeVisible();
     expect(canvas.queryByRole('button', { name: /Download File/ })).toBeNull();
   },
+};
+
+// visual-check per-story options
+Player.parameters = {
+  ...Player.parameters,
+  ...visualCheck({ disable: true }),
 };

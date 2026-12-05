@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { HttpResponse, delay, graphql, http } from 'msw';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
@@ -865,4 +867,10 @@ export const BlocklistFallsBackToAccountsTabWithoutBuiltInAccountApp: Story = {
     ).not.toBeInTheDocument();
     expect(canvas.queryByText('Blocklist')).not.toBeInTheDocument();
   },
+};
+
+// visual-check per-story options
+AccountsTabWithoutAccountsOffersConnectCards.parameters = {
+  ...AccountsTabWithoutAccountsOffersConnectCards.parameters,
+  ...visualCheck({ disable: true }),
 };

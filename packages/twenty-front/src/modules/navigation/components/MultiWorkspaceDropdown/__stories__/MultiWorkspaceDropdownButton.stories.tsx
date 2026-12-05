@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { availableWorkspacesState } from '@/auth/states/availableWorkspacesState';
 import { currentWorkspaceMemberState } from '@/auth/states/currentWorkspaceMemberState';
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
@@ -292,4 +294,14 @@ export const CollapsedWorkspaceLabel: Story = {
   beforeEach: () => {
     jotaiStore.set(isNavigationDrawerExpandedState.atom, false);
   },
+};
+
+// visual-check per-story options
+PagesAndWorkspaceLinks.parameters = {
+  ...PagesAndWorkspaceLinks.parameters,
+  ...visualCheck({ disable: true }),
+};
+MobileBoundary.parameters = {
+  ...MobileBoundary.parameters,
+  ...visualCheck({ disable: true }),
 };

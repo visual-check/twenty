@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { InlineBanner } from 'twenty-ui/components/feedback';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
@@ -156,4 +158,10 @@ export const NarrowComposer: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'View Docs' }));
     await expect(onViewDocs).toHaveBeenCalledTimes(1);
   },
+};
+
+// visual-check per-story options
+NarrowComposer.parameters = {
+  ...NarrowComposer.parameters,
+  ...visualCheck({ disable: true }),
 };

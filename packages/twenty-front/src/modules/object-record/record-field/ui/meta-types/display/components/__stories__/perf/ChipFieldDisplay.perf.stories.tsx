@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { StandardObjectNamePlural } from '@/object-metadata/types/StandardObjectNamePlural';
@@ -87,3 +89,9 @@ export const Performance = getProfilingStory({
   numberOfRuns: 20,
   numberOfTestsPerRun: 100,
 });
+
+// visual-check per-story options
+Performance.parameters = {
+  ...Performance.parameters,
+  ...visualCheck({ disable: true }),
+};

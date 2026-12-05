@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { AiChatTestInstance } from '@/ai-chat/testing/AiChatTestInstance';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
@@ -289,4 +291,14 @@ export const Details: Story = {
       <AiChatContextUsageDetails />
     </UsageStory>
   ),
+};
+
+// visual-check per-story options
+WithUserCredits.parameters = {
+  ...WithUserCredits.parameters,
+  ...visualCheck({ disable: true }),
+};
+UserCreditsSpentWithoutFallback.parameters = {
+  ...UserCreditsSpentWithoutFallback.parameters,
+  ...visualCheck({ disable: true }),
 };

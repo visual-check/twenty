@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import {
   type Decorator,
   type Meta,
@@ -92,4 +94,10 @@ export const KeyboardSelection: Story = {
     await expect(args.onConfirm).toHaveBeenCalledOnce();
     await expect(args.onCancel).not.toHaveBeenCalled();
   },
+};
+
+// visual-check per-story options
+KeyboardSelection.parameters = {
+  ...KeyboardSelection.parameters,
+  ...visualCheck({ disable: true }),
 };

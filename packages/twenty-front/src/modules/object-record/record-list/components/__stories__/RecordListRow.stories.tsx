@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
@@ -227,4 +229,14 @@ export const CompactView: Story = {
 
     await expect(compactRow.firstFieldTop).toBeLessThan(compactRow.titleBottom);
   },
+};
+
+// visual-check per-story options
+ResponsiveFields.parameters = {
+  ...ResponsiveFields.parameters,
+  ...visualCheck({ disable: true }),
+};
+CompactView.parameters = {
+  ...CompactView.parameters,
+  ...visualCheck({ disable: true }),
 };

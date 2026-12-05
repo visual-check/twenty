@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { graphql, http, HttpResponse } from 'msw';
 import { useState } from 'react';
@@ -958,4 +960,10 @@ export const WrappingText: Story = {
       'Build\nthe CRM',
     );
   },
+};
+
+// visual-check per-story options
+AddressSuggestions.parameters = {
+  ...AddressSuggestions.parameters,
+  ...visualCheck({ disable: true }),
 };

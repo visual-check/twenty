@@ -1,5 +1,32 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 
+const BROKEN_IN_STATIC_BUILD = [
+  'AdvancedTextEditor',
+  'FormAdvancedTextFieldInput',
+  'WorkflowStepFilterAddFilterRuleSelect',
+  'WorkflowStepFilterAddRootStepFilterButton',
+  'WorkflowStepFilterBuilder',
+  'WorkflowStepFilterColumn',
+  'WorkflowStepFilterFieldSelect',
+  'WorkflowStepFilterLogicalOperatorCell',
+  'WorkflowStepFilterOperandSelect',
+  'WorkflowStepFilterValueInput',
+  'WorkflowEditActionCode',
+  'WorkflowEditActionCreateCalendarEvent',
+  'WorkflowEditActionCreateRecord',
+  'WorkflowEditActionDeleteRecord',
+  'WorkflowEditActionEmailBase',
+  'WorkflowEditActionFindRecords',
+  'WorkflowEditActionUpdateRecord',
+  'WorkflowEditActionFilter',
+  'WorkflowEditActionFormBuilder',
+  'WorkflowEditActionFormFieldSettings',
+  'WorkflowEditActionFormFiller',
+  'WorkflowEditActionHttpRequest',
+  'WorkflowEditActionPickRecord',
+  'WorkflowEditTriggerDatabaseEventForm',
+];
+
 const computeStoriesGlob = () => {
   if (process.env.STORYBOOK_SCOPE === 'pages') {
     return [
@@ -23,6 +50,17 @@ const computeStoriesGlob = () => {
 
   if (process.env.STORYBOOK_SCOPE === 'ui-docs') {
     return ['../src/modules/ui/**/*.docs.mdx'];
+  }
+
+  if (process.env.VISUAL_CHECK_BUILD === 'true') {
+    // These stories files fail to load in a static build (`n.div is not a
+    // function` in WorkflowStepActionDrawerDecorator's chunk), so visual-check
+    // can't capture them. They load in `storybook dev`, which vitest uses.
+    return [
+      `../src/**/!(${BROKEN_IN_STATIC_BUILD.join('|')}).stories.@(js|jsx|ts|tsx)`,
+      // `!(…)` above also drops names that start with a listed one.
+      '../src/modules/workflow/workflow-steps/workflow-actions/code-action/components/__stories__/WorkflowEditActionCodeFields.stories.tsx',
+    ];
   }
 
   return ['../src/**/*.docs.mdx', '../src/**/*.stories.@(js|jsx|ts|tsx)'];
@@ -49,6 +87,7 @@ const config: StorybookConfig = {
     'storybook-addon-pseudo-states',
     'storybook-addon-mock-date',
     '@storybook/addon-vitest',
+    '@visual-check/storybook-addon',
   ],
 
   framework: '@storybook/react-vite',

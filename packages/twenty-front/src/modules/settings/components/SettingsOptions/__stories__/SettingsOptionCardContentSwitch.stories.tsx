@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { SettingsOptionCardContentSwitch } from '@/settings/components/SettingsOptions/SettingsOptionCardContentSwitch';
 import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
@@ -162,4 +164,14 @@ export const WithoutDescription: Story = {
     title: 'Team Access',
     checked: false,
   },
+};
+
+// visual-check per-story options
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({ disable: true }),
+};
+Disabled.parameters = {
+  ...Disabled.parameters,
+  ...visualCheck({ disable: true }),
 };

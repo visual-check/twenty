@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../.storybook/visual-check';
 import { FormMultiSelectFieldInput } from '@/object-record/record-field/ui/form-types/components/FormMultiSelectFieldInput';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { Input } from 'twenty-ui/primitives/input';
@@ -220,4 +222,10 @@ export const EmptyLabelUsesPlaceholderAsName: Story = {
       await body.findByRole('dialog', { name: 'Choose policies' }),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+ToggleAndDismiss.parameters = {
+  ...ToggleAndDismiss.parameters,
+  ...visualCheck({ disable: true }),
 };

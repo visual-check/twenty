@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { SettingsAccountsRowDropdownMenu } from '@/settings/accounts/components/SettingsAccountsRowDropdownMenu';
 import { mockedDropdownConnectedAccount } from '@/settings/accounts/components/__stories__/mockedDropdownConnectedAccount';
 import { TableRow } from '@/ui/layout/table/components/TableRow';
@@ -211,4 +213,10 @@ export const ReconnectArchivedAccount: Story = {
       openWindow.mockRestore();
     }
   },
+};
+
+// visual-check per-story options
+ReconnectArchivedAccount.parameters = {
+  ...ReconnectArchivedAccount.parameters,
+  ...visualCheck({ disable: true }),
 };

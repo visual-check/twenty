@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { graphql, HttpResponse } from 'msw';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
@@ -244,4 +246,10 @@ export const BorrowedModel: Story = {
       helperModel?.dispose();
     }
   },
+};
+
+// visual-check per-story options
+ReopenAfterFileSwitch.parameters = {
+  ...ReopenAfterFileSwitch.parameters,
+  ...visualCheck({ disable: true }),
 };

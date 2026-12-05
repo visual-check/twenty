@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { RecordTableWidgetJunctionAddNewRow } from '@/object-record/record-table-widget/components/RecordTableWidgetJunctionAddNewRow';
 import { RecordTableWidgetNestedRelationAddNewRow } from '@/object-record/record-table-widget/components/RecordTableWidgetNestedRelationAddNewRow';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
@@ -211,4 +213,18 @@ export const ReadOnlyJunction: Story = {
       within(region).queryByRole('button', { name: 'Add New' }),
     ).not.toBeInTheDocument();
   },
+};
+
+// visual-check per-story options
+SearchAndSelect.parameters = {
+  ...SearchAndSelect.parameters,
+  ...visualCheck({ disable: true }),
+};
+NoRecordsFound.parameters = {
+  ...NoRecordsFound.parameters,
+  ...visualCheck({ disable: true }),
+};
+JunctionFailure.parameters = {
+  ...JunctionFailure.parameters,
+  ...visualCheck({ disable: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 
@@ -175,4 +177,10 @@ export const LinkedInConversationWithMetadataVisibility: Story = {
       canvas.queryByText('Intro from Dreamforce'),
     ).not.toBeInTheDocument();
   },
+};
+
+// visual-check per-story options
+DraftWithMetadataVisibility.parameters = {
+  ...DraftWithMetadataVisibility.parameters,
+  ...visualCheck({ disable: true }),
 };

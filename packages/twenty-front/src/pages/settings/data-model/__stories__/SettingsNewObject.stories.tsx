@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { userEvent, within } from 'storybook/test';
 
@@ -43,4 +45,10 @@ export const WithStandardSelected: Story = {
 
     await userEvent.click(saveButton);
   },
+};
+
+// visual-check per-story options
+WithStandardSelected.parameters = {
+  ...WithStandardSelected.parameters,
+  ...visualCheck({ disable: true }),
 };

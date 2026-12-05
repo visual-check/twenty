@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { BooleanFieldDisplay } from '@/object-record/record-field/ui/meta-types/display/components/BooleanFieldDisplay';
@@ -32,3 +34,9 @@ export const Performance = getProfilingStory({
   numberOfRuns: 50,
   numberOfTestsPerRun: 100,
 });
+
+// visual-check per-story options
+Performance.parameters = {
+  ...Performance.parameters,
+  ...visualCheck({ disable: true }),
+};

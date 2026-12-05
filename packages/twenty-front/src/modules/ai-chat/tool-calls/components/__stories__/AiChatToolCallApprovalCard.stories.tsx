@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { AiChatInstanceDecorator } from '~/testing/decorators/AiChatInstanceDecorator';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { http, HttpResponse } from 'msw';
@@ -259,4 +261,10 @@ export const PendingRequests: Story = {
     );
     await canvas.findByRole('button', { name: 'Count: 0' }, { timeout: 30000 });
   },
+};
+
+// visual-check per-story options
+SupersededPreview.parameters = {
+  ...SupersededPreview.parameters,
+  ...visualCheck({ disable: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
@@ -43,4 +45,10 @@ export const RouteRenderError: Story = {
       canvas.queryByText('Unexpected Application Error!'),
     ).not.toBeInTheDocument();
   },
+};
+
+// visual-check per-story options
+RouteRenderError.parameters = {
+  ...RouteRenderError.parameters,
+  ...visualCheck({ allowOverflow: true }),
 };

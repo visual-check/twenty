@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { DraggableListRow } from '@/ui/layout/draggable-list/components/DraggableListRow';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
@@ -101,4 +103,10 @@ export const OverflowingPrimaryAction: Story = {
     await expect(focusRing.outlineStyle).toBe('solid');
     await expect(focusRing.outlineWidth).toBe('2px');
   },
+};
+
+// visual-check per-story options
+OverflowingPrimaryAction.parameters = {
+  ...OverflowingPrimaryAction.parameters,
+  ...visualCheck({ disable: true }),
 };

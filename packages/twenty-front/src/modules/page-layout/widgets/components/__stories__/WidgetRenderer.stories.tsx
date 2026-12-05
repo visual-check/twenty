@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type ApolloClient } from '@apollo/client';
 import { useApolloClient } from '@apollo/client/react';
 import { type MockedResponse } from '@apollo/client/testing';
@@ -2200,4 +2202,14 @@ export const Catalog: CatalogStory<Story, typeof WidgetRenderer> = {
     );
   },
   decorators: [CatalogDecorator],
+};
+
+// visual-check per-story options
+OneToManyRelationFieldWidgetWithSeeAllButton.parameters = {
+  ...OneToManyRelationFieldWidgetWithSeeAllButton.parameters,
+  ...visualCheck({ disable: true }),
+};
+Catalog.parameters = {
+  ...Catalog.parameters,
+  ...visualCheck({ allowOverflow: true }),
 };

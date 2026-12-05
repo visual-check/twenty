@@ -7,7 +7,10 @@ import '@fontsource/inter/700.css';
 
 import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
+import { Globals } from '@react-spring/web';
 import { type Preview } from '@storybook/react-vite';
+import { MotionGlobalConfig } from 'framer-motion';
+import { configure } from 'storybook/test';
 import { http, HttpResponse } from 'msw';
 import { initialize, mswLoader } from 'msw-storybook-addon';
 import { SOURCE_LOCALE } from 'twenty-shared/translations';
@@ -36,6 +39,9 @@ import { GRAY_SCALE_LIGHT, ThemeProvider } from 'twenty-ui/theme';
 import { waitForStorybookFontsLoaded } from 'twenty-ui/testing';
 // oxlint-disable-next-line no-restricted-imports
 import { messages as enMessages } from '../src/locales/generated/en';
+import { waitForRequests, watchRequests } from '@visual-check/storybook';
+import { visualCheck } from './visual-check';
+import { waitForServiceWorkerToControlPage } from './waitForServiceWorkerToControlPage';
 
 i18n.load({ [SOURCE_LOCALE]: enMessages });
 i18n.activate(SOURCE_LOCALE);
@@ -96,6 +102,70 @@ initialize(
   remoteImageMockHandlers,
 );
 
+// visual-check captures through this preview, not vitest.setup.ts, so its
+// pages get the same test-only setup here, behind visual-check's user agent.
+const isVisualCheck = navigator.userAgent.includes('StorybookTestRunner');
+
+if (isVisualCheck) {
+  // Pages captured side by side run slower than vitest's, past findBy's 1 s default.
+  configure({ asyncUtilTimeout: 5000 });
+  MotionGlobalConfig.skipAnimations = true;
+  Globals.assign({ skipAnimation: true });
+
+  const disableCssAnimationsStyle = document.createElement('style');
+  disableCssAnimationsStyle.innerHTML = `*, *::before, *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}`;
+  document.head.appendChild(disableCssAnimationsStyle);
+}
+
+watchRequests();
+
+// Resolves once the DOM hasn't changed for quietMs, or after maxMs (#289).
+const waitForQuietDom = (quietMs = 300, maxMs = 5000) =>
+  new Promise<void>((resolve) => {
+    let timer: ReturnType<typeof setTimeout>;
+    const observer = new MutationObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(done, quietMs);
+    });
+    const done = () => {
+      observer.disconnect();
+      clearTimeout(limit);
+      resolve();
+    };
+    const limit = setTimeout(done, maxMs);
+    observer.observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true,
+    });
+    timer = setTimeout(done, quietMs);
+  });
+
+const visualCheckLoader = async () => {
+  if (!isVisualCheck) {
+    return {};
+  }
+
+  await waitForServiceWorkerToControlPage();
+  await Promise.all([
+    import('~/testing/utils/getTestEnrichedObjectMetadataItemsMock'),
+    import('react-markdown'),
+    import('remark-gfm'),
+    import('@/activities/components/ActivityRichTextEditor'),
+    import('@/object-record/record-field/ui/meta-types/input/components/RichTextFieldEditor'),
+    import('@/navigation-menu-item/display/sections/favorites/components/FavoritesSectionDispatcher'),
+    import('@/navigation-menu-item/display/sections/workspace/components/WorkspaceSectionDispatcher'),
+  ]);
+
+  return {};
+};
+
 // Date-aware components need a real IANA timeZone, not UserContext's default `{}`; nest a UserContext.Provider to override.
 const STORYBOOK_DEFAULT_USER_CONTEXT = {
   dateFormat: DateFormat.DAY_FIRST,
@@ -129,9 +199,17 @@ const preview: Preview = {
     resetJotaiStore();
   },
 
-  loaders: [mswLoader, waitForStorybookFontsLoaded],
+  loaders: [mswLoader, visualCheckLoader, waitForStorybookFontsLoaded],
 
   parameters: {
+    ...visualCheck({
+      // Iframe stories embed remote pages. A host mask misses a frame that's still loading (#277).
+      masks: { frames: { selector: 'iframe' } },
+      wait: async () => {
+        await waitForRequests();
+        await waitForQuietDom();
+      },
+    }),
     argos: {
       // CSS zoom combined with viewport-sized stories makes the iframe grow during capture.
       fitToContent: { zoom: 1 },

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { StyledAuthContent } from '@/auth/components/StyledAuthContent';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
@@ -36,3 +38,9 @@ export default meta;
 type Story = StoryObj<typeof OnboardingActivationSteps>;
 
 export const Default: Story = {};
+
+// visual-check per-story options
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({ disable: true }),
+};

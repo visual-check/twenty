@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { HttpResponse, graphql } from 'msw';
 import { getWorker } from 'msw-storybook-addon';
@@ -300,4 +302,10 @@ export const SignInLoadErrorOffersRetry: Story = {
 
     expect(await canvas.findByText('Connect with Linear')).toBeVisible();
   },
+};
+
+// visual-check per-story options
+MemberWithoutConnectionStartsTheSignIn.parameters = {
+  ...MemberWithoutConnectionStartsTheSignIn.parameters,
+  ...visualCheck({ disable: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { MockedProvider } from '@apollo/client/testing/react';
 import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
@@ -160,4 +162,10 @@ export const SnoozedClearsSelection: Story = {
       canvas.getByRole('button', { name: 'Snoozed' }),
     ).toHaveAttribute('aria-current', 'true');
   },
+};
+
+// visual-check per-story options
+OpenRestoresEveryOpenChat.parameters = {
+  ...OpenRestoresEveryOpenChat.parameters,
+  ...visualCheck({ disable: true }),
 };

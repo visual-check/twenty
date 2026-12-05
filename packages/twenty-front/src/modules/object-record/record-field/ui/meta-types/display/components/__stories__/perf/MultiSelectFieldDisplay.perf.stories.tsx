@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 import { useContext, useEffect } from 'react';
@@ -140,4 +142,10 @@ export const Updates: Story = {
       ).toBeNull();
     });
   },
+};
+
+// visual-check per-story options
+Performance.parameters = {
+  ...Performance.parameters,
+  ...visualCheck({ disable: true }),
 };

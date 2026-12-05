@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { HttpResponse, graphql } from 'msw';
 import { getWorker } from 'msw-storybook-addon';
@@ -635,4 +637,14 @@ export const BuiltInAccountAppIsNotInstalledWhenDisabledOnServer: Story = {
       ),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+BuiltInAccountAppIsNotInstalledWhenDisabledOnServer.parameters = {
+  ...BuiltInAccountAppIsNotInstalledWhenDisabledOnServer.parameters,
+  ...visualCheck({ disable: true }),
+};
+MemberHealthCheckReturnsNoWorkspaceBanner.parameters = {
+  ...MemberHealthCheckReturnsNoWorkspaceBanner.parameters,
+  ...visualCheck({ disable: true }),
 };

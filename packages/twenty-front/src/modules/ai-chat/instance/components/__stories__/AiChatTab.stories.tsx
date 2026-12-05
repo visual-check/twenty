@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { AiChatInstanceDecorator } from '~/testing/decorators/AiChatInstanceDecorator';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { styled } from '@linaria/react';
@@ -427,4 +429,10 @@ export const OpenOriginalFromReply: Story = {
       await canvas.findByText('Thanks, I will loop in our security lead.'),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+OpenOriginalFromReply.parameters = {
+  ...OpenOriginalFromReply.parameters,
+  ...visualCheck({ disable: true }),
 };

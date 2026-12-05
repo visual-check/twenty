@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
@@ -776,4 +778,10 @@ export const LoadErrorOffersRetryInsteadOfGoingBack: Story = {
     ).not.toBeInTheDocument();
     expect(canvas.queryByText(/Navigated to/)).not.toBeInTheDocument();
   },
+};
+
+// visual-check per-story options
+FailedUserHealthCheckRetainsItsBanner.parameters = {
+  ...FailedUserHealthCheckRetainsItsBanner.parameters,
+  ...visualCheck({ disable: true }),
 };

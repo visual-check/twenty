@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { http, HttpResponse } from 'msw';
@@ -191,4 +193,10 @@ export const SlotsRequestFailed: Story = {
       canvas.getByRole('button', { name: 'Pick a time' }),
     ).toBeEnabled();
   },
+};
+
+// visual-check per-story options
+OpenOnAvailableDay.parameters = {
+  ...OpenOnAvailableDay.parameters,
+  ...visualCheck({ disable: true }),
 };

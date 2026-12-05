@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
@@ -292,4 +294,10 @@ export const HidesTheDescriptionOnMobile: Story = {
     expect(acmeRow).not.toHaveTextContent('Keeps Acme in sync');
     expect(acmeRow.scrollWidth).toBeLessThanOrEqual(acmeRow.clientWidth);
   },
+};
+
+// visual-check per-story options
+HidesTheDescriptionOnMobile.parameters = {
+  ...HidesTheDescriptionOnMobile.parameters,
+  ...visualCheck({ disable: true }),
 };

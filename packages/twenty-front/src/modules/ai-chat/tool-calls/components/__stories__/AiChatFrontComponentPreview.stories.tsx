@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { http, HttpResponse } from 'msw';
 import { getWorker } from 'msw-storybook-addon';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
@@ -332,4 +334,10 @@ export const ErrorReportingFailure: Story = {
       'Component crashed.',
     );
   },
+};
+
+// visual-check per-story options
+CompanySampleRecords.parameters = {
+  ...CompanySampleRecords.parameters,
+  ...visualCheck({ disable: true }),
 };

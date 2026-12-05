@@ -5,6 +5,8 @@
     "@nx/react": "24.0.6",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@visual-check/chromium": "158.0.0",
+    "@visual-check/cli": "0.2.4",
     "@yarnpkg/types": "^4.0.0",
     "concurrently": "^8.2.2",
     "eslint-plugin-lingui": "^0.16.0",
@@ -46,7 +48,9 @@
     "docs:prune-orphans": "tsx packages/twenty-docs/scripts/prune-orphan-translations.ts",
     "docs:fix-links": "tsx packages/twenty-docs/scripts/fix-translated-links.ts",
     "docs:restore-attributes": "tsx packages/twenty-docs/scripts/restore-translated-attributes.ts",
-    "start": "npx concurrently --kill-others 'npx nx run-many -t start -p twenty-server twenty-front' 'npx wait-on tcp:3000 && npx nx run twenty-server:worker'"
+    "start": "npx concurrently --kill-others 'npx nx run-many -t start -p twenty-server twenty-front' 'npx wait-on tcp:3000 && npx nx run twenty-server:worker'",
+    "visual:check": "visual-check test",
+    "visual:update": "visual-check update"
   },
   "workspaces": {
     "packages": [

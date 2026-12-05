@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { MOCKED_DATE } from '~/testing/constants/MockedDate';
 import { TabListRoot } from '@/ui/layout/tab-list/components/TabListRoot';
 import { Tabs } from 'twenty-ui/primitives/navigation';
@@ -800,4 +802,14 @@ export const DropOnMoreOpensOverflow: Story = {
     expect(await body.findByRole('dialog', { name: /More/ })).toBeVisible();
     expect(await body.findByRole('button', { name: 'Overview' })).toBeVisible();
   },
+};
+
+// visual-check per-story options
+OverflowKeyboardReorder.parameters = {
+  ...OverflowKeyboardReorder.parameters,
+  ...visualCheck({ disable: true }),
+};
+OverflowTabSettings.parameters = {
+  ...OverflowTabSettings.parameters,
+  ...visualCheck({ disable: true }),
 };

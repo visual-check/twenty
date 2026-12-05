@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fn, within } from 'storybook/test';
 import {
@@ -69,4 +71,10 @@ export const Catalog: CatalogStory<
 
     expect(await canvas.findAllByText('Condition (Optional)')).toHaveLength(3);
   },
+};
+
+// visual-check per-story options
+Catalog.parameters = {
+  ...Catalog.parameters,
+  ...visualCheck({ allowOverflow: true }),
 };

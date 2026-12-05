@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { isCookieAuthActiveState } from '@/auth/states/isCookieAuthActiveState';
 import { SettingsProtectedRouteWrapper } from '@/settings/components/SettingsProtectedRouteWrapper';
 import { jotaiStore } from '@/ui/utilities/state/jotai/jotaiStore';
@@ -308,4 +310,10 @@ export const ReadOnlyInstructionsWithoutAiAccess: Story = {
     expect(fixture.loadSystemPrompts).not.toHaveBeenCalled();
     expect(fixture.saveInstructions).not.toHaveBeenCalled();
   },
+};
+
+// visual-check per-story options
+LegacyTabsWithoutInbox.parameters = {
+  ...LegacyTabsWithoutInbox.parameters,
+  ...visualCheck({ disable: true }),
 };

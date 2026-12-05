@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../.storybook/visual-check';
 import { HelmetProvider } from '@dr.pogodin/react-helmet';
 import { styled } from '@linaria/react';
 import {
@@ -628,4 +630,18 @@ export const TriageAfterReopeningConversation: Story = {
       canvas.getByRole('region', { name: 'Conversation' }),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+CloseConversationPane.parameters = {
+  ...CloseConversationPane.parameters,
+  ...visualCheck({ disable: true }),
+};
+ClosedConversationHistory.parameters = {
+  ...ClosedConversationHistory.parameters,
+  ...visualCheck({ disable: true }),
+};
+AskAiAfterClosingConversation.parameters = {
+  ...AskAiAfterClosingConversation.parameters,
+  ...visualCheck({ disable: true }),
 };

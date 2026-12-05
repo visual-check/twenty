@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { ActivityRow } from '@/activities/components/ActivityRow';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
@@ -206,4 +208,10 @@ export const HoverSurface: Story = {
     await trustedUserEvent.click(disabledBody);
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
+};
+
+// visual-check per-story options
+HoverSurface.parameters = {
+  ...HoverSurface.parameters,
+  ...visualCheck({ disable: true }),
 };

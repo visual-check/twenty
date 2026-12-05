@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { SettingsConnectedAccountName } from '@/settings/accounts/components/SettingsConnectedAccountName';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { graphql, HttpResponse } from 'msw';
@@ -126,4 +128,10 @@ export const LongNameWithTooltip: Story = {
       ),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+LongNameWithTooltip.parameters = {
+  ...LongNameWithTooltip.parameters,
+  ...visualCheck({ disable: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { SettingsSecurityIframeMediaPermissions } from '@/settings/security/components/SettingsSecurityIframeMediaPermissions';
 import { jotaiStore } from '@/ui/utilities/state/jotai/jotaiStore';
@@ -139,4 +141,10 @@ export const ConfiguresMediaPermissions: StoryObj<typeof meta> = {
       camera: false,
     });
   },
+};
+
+// visual-check per-story options
+ConfiguresMediaPermissions.parameters = {
+  ...ConfiguresMediaPermissions.parameters,
+  ...visualCheck({ disable: true }),
 };

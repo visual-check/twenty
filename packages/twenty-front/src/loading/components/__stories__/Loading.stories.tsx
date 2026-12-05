@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { within } from 'storybook/test';
 
@@ -41,4 +43,10 @@ export const Default: Story = {
     await canvas.findByText('Opened');
     await canvas.findByText('Companies');
   },
+};
+
+// visual-check per-story options
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({ disable: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { StrictMode, useState } from 'react';
 import { MemoryRouter, useLocation, useNavigationType } from 'react-router-dom';
@@ -274,4 +276,14 @@ export const RouteSelectionFromHash: Story = {
       'page',
     );
   },
+};
+
+// visual-check per-story options
+RouteLinks.parameters = {
+  ...RouteLinks.parameters,
+  ...visualCheck({ disable: true }),
+};
+SidePanelRouteLinks.parameters = {
+  ...SidePanelRouteLinks.parameters,
+  ...visualCheck({ disable: true }),
 };

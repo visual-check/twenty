@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { currentWorkspaceState } from '@/auth/states/currentWorkspaceState';
 import { MediaAccessIndicator } from '@/media-access/components/MediaAccessIndicator';
 import { PageLayoutEditModeProviderContext } from '@/page-layout/contexts/PageLayoutEditModeContext';
@@ -250,4 +252,10 @@ export const WorkspaceWidgetUsesWorkspaceGrants: Story = {
     );
     await expect(permissionRequest).not.toHaveBeenCalled();
   },
+};
+
+// visual-check per-story options
+DoesNotInheritWorkspaceGrants.parameters = {
+  ...DoesNotInheritWorkspaceGrants.parameters,
+  ...visualCheck({ disable: true }),
 };

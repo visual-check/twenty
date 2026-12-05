@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { AiChatInstanceDecorator } from '~/testing/decorators/AiChatInstanceDecorator';
 import { styled } from '@linaria/react';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
@@ -254,4 +256,10 @@ export const HideScrolledOutSkillPreview: Story = {
 
     await waitFor(() => expect(preview).not.toBeVisible());
   },
+};
+
+// visual-check per-story options
+HideScrolledOutSkillPreview.parameters = {
+  ...HideScrolledOutSkillPreview.parameters,
+  ...visualCheck({ disable: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
 
@@ -350,4 +352,18 @@ export const LoadErrorOffersRetryInsteadOfTheEmptyState: Story = {
       ),
     ).not.toBeInTheDocument();
   },
+};
+
+// visual-check per-story options
+AddConnectionStartsTheOAuthFlow.parameters = {
+  ...AddConnectionStartsTheOAuthFlow.parameters,
+  ...visualCheck({ disable: true }),
+};
+ReconnectStartsTheOAuthFlow.parameters = {
+  ...ReconnectStartsTheOAuthFlow.parameters,
+  ...visualCheck({ disable: true }),
+};
+ProviderWithoutConnectionsOffersAConnectCard.parameters = {
+  ...ProviderWithoutConnectionsOffersAConnectCard.parameters,
+  ...visualCheck({ disable: true }),
 };

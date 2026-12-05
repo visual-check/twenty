@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { styled } from '@linaria/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
@@ -168,4 +170,10 @@ export const NativePreset: Story = {
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledOnce();
   },
+};
+
+// visual-check per-story options
+RouterNavigation.parameters = {
+  ...RouterNavigation.parameters,
+  ...visualCheck({ disable: true }),
 };

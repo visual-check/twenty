@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { IconUser } from 'twenty-ui/icon';
@@ -53,4 +55,10 @@ export const Catalog: CatalogStory<Story, typeof SelectDisplay> = {
     },
   },
   decorators: [CatalogDecorator],
+};
+
+// visual-check per-story options
+Catalog.parameters = {
+  ...Catalog.parameters,
+  ...visualCheck({ allowOverflow: true }),
 };

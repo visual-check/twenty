@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { PAGE_LAYOUT_TEST_INSTANCE_ID } from '@/page-layout/hooks/__tests__/PageLayoutTestWrapper';
 import { type PageLayout } from '@/page-layout/types/PageLayout';
 import { type PageLayoutWidget } from '@/page-layout/types/PageLayoutWidget';
@@ -932,4 +934,14 @@ export const QueryError: Story = {
 
     await canvas.findByText('Error');
   },
+};
+
+// visual-check per-story options
+AudioSeekInteractions.parameters = {
+  ...AudioSeekInteractions.parameters,
+  ...visualCheck({ disable: true }),
+};
+WithAudio.parameters = {
+  ...WithAudio.parameters,
+  ...visualCheck({ disable: true }),
 };

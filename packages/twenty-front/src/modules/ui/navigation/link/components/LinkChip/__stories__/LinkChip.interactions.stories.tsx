@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { createRef } from 'react';
 import { MemoryRouter } from 'react-router-dom';
@@ -119,4 +121,10 @@ export const ApplicationLabels: Story = {
     expect(await body.findByRole('tooltip')).toHaveTextContent(RECORD_NAME);
     await user.unhover(namedLabel);
   },
+};
+
+// visual-check per-story options
+ApplicationLabels.parameters = {
+  ...ApplicationLabels.parameters,
+  ...visualCheck({ disable: true }),
 };

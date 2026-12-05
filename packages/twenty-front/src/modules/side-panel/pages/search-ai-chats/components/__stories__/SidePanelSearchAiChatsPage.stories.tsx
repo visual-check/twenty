@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { askAiSidePanelThreadIdComponentState } from '@/side-panel/states/askAiSidePanelThreadIdComponentState';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { isNonEmptyString } from '@sniptt/guards';
@@ -843,4 +845,30 @@ export const NoChatsYet: Story = {
       await canvas.findByText('No chats match your search'),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+SearchChats.parameters = {
+  ...SearchChats.parameters,
+  ...visualCheck({ disable: true }),
+};
+Searching.parameters = {
+  ...Searching.parameters,
+  ...visualCheck({ disable: true }),
+};
+LoadMoreStaysWithItsSearch.parameters = {
+  ...LoadMoreStaysWithItsSearch.parameters,
+  ...visualCheck({ disable: true }),
+};
+FailedOpen.parameters = {
+  ...FailedOpen.parameters,
+  ...visualCheck({ disable: true }),
+};
+FailedSearch.parameters = {
+  ...FailedSearch.parameters,
+  ...visualCheck({ disable: true }),
+};
+NoChatsYet.parameters = {
+  ...NoChatsYet.parameters,
+  ...visualCheck({ disable: true }),
 };

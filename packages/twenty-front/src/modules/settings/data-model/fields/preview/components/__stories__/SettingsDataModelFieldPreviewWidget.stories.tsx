@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { FieldMetadataType } from '~/generated-metadata/graphql';
@@ -147,4 +149,10 @@ export const MultiSelect: Story = {
       type: FieldMetadataType.MULTI_SELECT,
     },
   },
+};
+
+// visual-check per-story options
+Text.parameters = {
+  ...Text.parameters,
+  ...visualCheck({ allowOverflow: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, within } from 'storybook/test';
 
@@ -48,4 +50,14 @@ export const BillingEmail: Story = {
       }),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+BillingEmail.parameters = {
+  ...BillingEmail.parameters,
+  ...visualCheck({ disable: true }),
+};
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({ disable: true }),
 };

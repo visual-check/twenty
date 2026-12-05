@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { isLayoutCustomizationModeEnabledState } from '@/layout-customization/states/isLayoutCustomizationModeEnabledState';
 import { metadataStoreState } from '@/metadata-store/states/metadataStoreState';
 import { PageLayoutContentProvider } from '@/page-layout/contexts/PageLayoutContentContext';
@@ -457,4 +459,22 @@ export const OpenPickerFromAddWidget: Story = {
       SidePanelPages.PageLayoutRecordPageWidgetTypeSelect,
     );
   },
+};
+
+// visual-check per-story options
+SelectAndFormatText.parameters = {
+  ...SelectAndFormatText.parameters,
+  ...visualCheck({ disable: true }),
+};
+DashboardSelection.parameters = {
+  ...DashboardSelection.parameters,
+  ...visualCheck({ disable: true }),
+};
+ApplyColors.parameters = {
+  ...ApplyColors.parameters,
+  ...visualCheck({ disable: true }),
+};
+AlignText.parameters = {
+  ...AlignText.parameters,
+  ...visualCheck({ disable: true }),
 };

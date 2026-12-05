@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { LightIconButton } from 'twenty-ui/components/input';
@@ -131,4 +133,10 @@ export const Streaming: Story = {
     await expect(canvas.getByText('3d')).toBeVisible();
     await expect(row.scrollWidth).toBeLessThanOrEqual(row.clientWidth);
   },
+};
+
+// visual-check per-story options
+HoverActions.parameters = {
+  ...HoverActions.parameters,
+  ...visualCheck({ disable: true }),
 };
