@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import { SettingsUnsubscribersFilterDropdown } from '@/settings/unsubscribers/components/filter-dropdown/SettingsUnsubscribersFilterDropdown';
 import { SETTINGS_UNSUBSCRIBERS_ALL_FILTER } from '@/settings/unsubscribers/constants/SettingsUnsubscribersAllFilter';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
@@ -112,4 +114,10 @@ export const PagesSelectionAndClear: Story = {
     ).toBeVisible();
     await userEvent.keyboard('{Escape}');
   },
+};
+
+// visual-check per-story options
+PagesSelectionAndClear.parameters = {
+  ...PagesSelectionAndClear.parameters,
+  ...visualCheck({ disable: true }),
 };

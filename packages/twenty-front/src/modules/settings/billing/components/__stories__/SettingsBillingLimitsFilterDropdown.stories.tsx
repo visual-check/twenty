@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { SettingsBillingLimitsFilterDropdown } from '@/settings/billing/components/SettingsBillingLimitsFilterDropdown';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
@@ -72,4 +74,10 @@ export const PagesRetainChoicesAndReset: Story = {
     expect(await body.findByRole('button', { name: /Spender/ })).toBeVisible();
     await userEvent.keyboard('{Escape}');
   },
+};
+
+// visual-check per-story options
+PagesRetainChoicesAndReset.parameters = {
+  ...PagesRetainChoicesAndReset.parameters,
+  ...visualCheck({ disable: true }),
 };

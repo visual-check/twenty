@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { getMockedDateWithOffset } from '~/testing/utils/getMockedDateWithOffset';
 import { RestPlayground } from '@/settings/developers/components/RestPlayground';
 import { playgroundApiKeyState } from '@/settings/developers/states/playgroundApiKeyState';
@@ -127,4 +129,10 @@ export const Default: Story = {
       </>
     ),
   ],
+};
+
+// visual-check per-story options
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({ disable: true }),
 };

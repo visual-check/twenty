@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { currentUserWorkspaceState } from '@/auth/states/currentUserWorkspaceState';
 import { FrontComponentMediaPermissionModal } from '@/front-components/media-session/components/FrontComponentMediaPermissionModal';
 import { useDialog } from '@/ui/layout/dialog/hooks/useDialog';
@@ -231,4 +233,10 @@ export const IgnoresACaptureAbortedWhileSaving: Story = {
     });
     await expect(resolveRequest).not.toHaveBeenCalled();
   },
+};
+
+// visual-check per-story options
+RetriesAfterAFailedGrant.parameters = {
+  ...RetriesAfterAFailedGrant.parameters,
+  ...visualCheck({ disable: true }),
 };

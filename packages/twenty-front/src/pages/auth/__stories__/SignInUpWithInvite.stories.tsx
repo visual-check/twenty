@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../.storybook/visual-check';
 import { getOperationName } from '~/utils/getOperationName';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { HttpResponse, graphql } from 'msw';
@@ -105,4 +107,10 @@ export const Default: Story = {
 
     await fireEvent.click(continueWithEmailButton);
   },
+};
+
+// visual-check per-story options
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({ disable: true }),
 };

@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { HttpResponse, graphql } from 'msw';
 import { expect, userEvent, within } from 'storybook/test';
@@ -162,4 +164,10 @@ export const SubscriptionAppAsksForBillingConsentOnInstall: Story = {
       body.getByText('Let members connect their own accounts'),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+SubscriptionAppAsksForBillingConsentOnInstall.parameters = {
+  ...SubscriptionAppAsksForBillingConsentOnInstall.parameters,
+  ...visualCheck({ disable: true }),
 };

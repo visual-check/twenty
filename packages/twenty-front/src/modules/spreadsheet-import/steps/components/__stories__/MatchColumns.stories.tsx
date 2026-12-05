@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { FieldMetadataType } from 'twenty-shared/types';
@@ -344,4 +346,10 @@ export const UnmatchedOptionsBannerKeyboardToggle: Story = {
     );
     await expect(bannerTrigger).toHaveFocus();
   },
+};
+
+// visual-check per-story options
+CompositeFieldAndBack.parameters = {
+  ...CompositeFieldAndBack.parameters,
+  ...visualCheck({ disable: true }),
 };

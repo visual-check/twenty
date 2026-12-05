@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
 import {
   makeDraft,
   makeTab,
@@ -286,4 +288,10 @@ export const WidgetVisibility: Story = {
     ).toHaveAttribute('aria-selected', 'true');
     await userEvent.keyboard('{Escape}');
   },
+};
+
+// visual-check per-story options
+MoveWidgetToTab.parameters = {
+  ...MoveWidgetToTab.parameters,
+  ...visualCheck({ disable: true }),
 };

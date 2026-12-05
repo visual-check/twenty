@@ -8,6 +8,8 @@ export default defineConfig({
   readyTimeout: 30_000,
   // twenty's MOCKED_DATE: some stories read the time outside storybook-addon-mock-date.
   clock: '2024-03-12T09:30:00.000Z',
+  // AiChatSuggestedPrompts picks its prompts with Math.random.
+  randomSeed: 1,
   // twenty's own noise, which its vitest run tolerates: API calls no MSW handler answers
   // (the static server rejects the POST), storybook-addon-pseudo-states' rules, MSW's logging.
   expectedPageErrors: [

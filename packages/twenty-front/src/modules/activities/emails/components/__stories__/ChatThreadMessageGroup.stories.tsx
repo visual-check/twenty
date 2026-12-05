@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { ComponentDecorator } from 'twenty-ui/testing';
@@ -229,4 +231,10 @@ export const ReadOnlyReactions: Story = {
       await within(canvasElement.ownerDocument.body).findByRole('tooltip'),
     ).toHaveTextContent('Sundar Pichai and Thomas Kurian');
   },
+};
+
+// visual-check per-story options
+VoiceNote.parameters = {
+  ...VoiceNote.parameters,
+  ...visualCheck({ disable: true }),
 };

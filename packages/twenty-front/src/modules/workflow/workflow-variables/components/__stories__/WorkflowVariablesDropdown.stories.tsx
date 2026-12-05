@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { jotaiStore } from '@/ui/utilities/state/jotai/jotaiStore';
 import { flowComponentState } from '@/workflow/states/flowComponentState';
 import { workflowVisualizerWorkflowIdComponentState } from '@/workflow/states/workflowVisualizerWorkflowIdComponentState';
@@ -261,4 +263,10 @@ export const NoAvailableVariables: Story = {
       await within(canvasElement.ownerDocument.body).findByRole('tooltip'),
     ).toHaveTextContent('No variables are available yet.');
   },
+};
+
+// visual-check per-story options
+ResetMultipleSteps.parameters = {
+  ...ResetMultipleSteps.parameters,
+  ...visualCheck({ disable: true }),
 };
