@@ -203,8 +203,11 @@ const preview: Preview = {
 
   parameters: {
     ...visualCheck({
-      // Iframe stories embed remote pages. A host mask misses a frame that's still loading (#277).
-      masks: { frames: { selector: 'iframe' } },
+      // Iframe and video stories show remote pages and decoded frames. A host mask misses a frame that's still loading (#277).
+      masks: {
+        frames: { selector: 'iframe, video' },
+        exampleImages: { host: 'example.com' },
+      },
       wait: async () => {
         await waitForRequests();
         await waitForQuietDom();

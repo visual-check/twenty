@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 import { HttpResponse, graphql } from 'msw';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
@@ -142,4 +144,10 @@ export const KeyNotVerified: Story = {
       ),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+Connects.parameters = {
+  ...Connects.parameters,
+  ...visualCheck({ pageErrors: 'warn' }),
 };

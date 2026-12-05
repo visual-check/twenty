@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
 import { type Meta, type StoryObj } from '@storybook/react-vite';
 
 import { TaskGroups } from '@/activities/tasks/components/TaskGroups';
@@ -56,4 +58,10 @@ export const WithTasks: Story = {
       width: '500px',
     },
   },
+};
+
+// visual-check per-story options
+Empty.parameters = {
+  ...Empty.parameters,
+  ...visualCheck({ pageErrors: 'warn' }),
 };

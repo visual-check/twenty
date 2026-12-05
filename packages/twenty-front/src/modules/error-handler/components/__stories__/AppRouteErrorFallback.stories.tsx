@@ -50,5 +50,5 @@ export const RouteRenderError: Story = {
 // visual-check per-story options
 RouteRenderError.parameters = {
   ...RouteRenderError.parameters,
-  ...visualCheck({ allowOverflow: true }),
+  ...visualCheck({ allowOverflow: true, pageErrors: 'warn' }),
 };

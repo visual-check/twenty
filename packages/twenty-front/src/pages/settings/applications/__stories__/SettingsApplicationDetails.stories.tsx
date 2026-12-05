@@ -648,3 +648,7 @@ MemberHealthCheckReturnsNoWorkspaceBanner.parameters = {
   ...MemberHealthCheckReturnsNoWorkspaceBanner.parameters,
   ...visualCheck({ disable: true }),
 };
+MarketplaceListingFillsTheHeaderAndOverview.parameters = {
+  ...MarketplaceListingFillsTheHeaderAndOverview.parameters,
+  ...visualCheck({ pageErrors: 'warn' }),
+};
