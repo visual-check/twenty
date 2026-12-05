@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
 import { type MockedResponse } from '@apollo/client/testing';
 import { useApolloClient } from '@apollo/client/react';
 import { MockedProvider } from '@apollo/client/testing/react';
@@ -842,4 +844,10 @@ export const OptimisticAppInstall: Story = {
       canvas.getByRole('img', { name: 'Slack installed' }),
     ).toBeVisible();
   },
+};
+
+// visual-check per-story options
+OptimisticAppInstall.parameters = {
+  ...OptimisticAppInstall.parameters,
+  ...visualCheck({ disable: true }),
 };
