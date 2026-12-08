@@ -49,6 +49,7 @@ const config: StorybookConfig = {
     'storybook-addon-pseudo-states',
     'storybook-addon-mock-date',
     '@storybook/addon-vitest',
+    '@visual-check/storybook-addon',
   ],
 
   framework: '@storybook/react-vite',

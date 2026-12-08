@@ -1,0 +1,18 @@
+{
+  "cli": {
+    "command": ["yarn", "exec", "visual-check"],
+    "cwd": "../../.."
+  },
+  "storybooks": {
+    "twenty-front": {
+      "command": [
+        "yarn",
+        "exec",
+        "nx",
+        "run",
+        "twenty-front:storybook:serve:dev"
+      ],
+      "cwd": "../../.."
+    }
+  }
+}
