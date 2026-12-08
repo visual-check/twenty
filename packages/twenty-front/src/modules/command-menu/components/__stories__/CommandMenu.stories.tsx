@@ -136,6 +136,13 @@ const meta: Meta<typeof SidePanelCommandMenuItemDisplayPage> = {
   },
 };
 
+// These stories take 6-11 s each to be ready on a 4-CPU CI runner (the first trial run's
+// CI), past visual-check's default 10 s readyTimeout.
+meta.parameters = {
+  ...meta.parameters,
+  ...visualCheck({ readyTimeout: 15_000 }),
+};
+
 export default meta;
 type Story = StoryObj<typeof SidePanelCommandMenuItemDisplayPage>;
 
@@ -230,3 +237,6 @@ export const NoResultsSearchFallback: Story = {
     },
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
