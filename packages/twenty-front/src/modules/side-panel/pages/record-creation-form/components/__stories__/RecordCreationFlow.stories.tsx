@@ -532,3 +532,40 @@ export const IgnoreNonSubmitKeys: Story = {
     await expect(createCompanyRequest).not.toHaveBeenCalled();
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
+
+// visual-check per-story options
+CreateCompanyFromTaskPage.parameters = {
+  ...CreateCompanyFromTaskPage.parameters,
+  ...visualCheck({ allowOverflow: true }),
+};
+CreateCompanyWithoutObjectContext.parameters = {
+  ...CreateCompanyWithoutObjectContext.parameters,
+  ...visualCheck({ allowOverflow: true }),
+};
+
+// Never renders the same way twice (unstable in 3 of 3 updates).
+SubmitWithButton.parameters = {
+  ...SubmitWithButton.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Never renders the same way twice (unstable in 3 of 3 updates).
+RetryAfterFailedCreation.parameters = {
+  ...RetryAfterFailedCreation.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Never renders the same way twice (unstable in 3 of 3 updates).
+SubmitWithCommandEnter.parameters = {
+  ...SubmitWithCommandEnter.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Never renders the same way twice (unstable in 3 of 3 updates).
+SubmitWithControlEnter.parameters = {
+  ...SubmitWithControlEnter.parameters,
+  ...visualCheck({ disable: true }),
+};

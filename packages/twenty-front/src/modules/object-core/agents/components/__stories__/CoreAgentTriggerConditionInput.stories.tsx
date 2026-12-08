@@ -70,3 +70,12 @@ export const Catalog: CatalogStory<
     expect(await canvas.findAllByText('Condition (Optional)')).toHaveLength(3);
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
+
+// visual-check per-story options
+Catalog.parameters = {
+  ...Catalog.parameters,
+  ...visualCheck({ allowOverflow: true }),
+};

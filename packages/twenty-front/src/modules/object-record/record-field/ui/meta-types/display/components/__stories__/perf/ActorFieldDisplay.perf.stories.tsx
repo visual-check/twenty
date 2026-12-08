@@ -39,3 +39,12 @@ export const Performance = getProfilingStory({
   numberOfRuns: 20,
   numberOfTestsPerRun: 100,
 });
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../../../.storybook/visual-check';
+
+// Measures rendering with React's Profiler, which only Vitest can run.
+Performance.parameters = {
+  ...Performance.parameters,
+  ...visualCheck({ disable: true }),
+};

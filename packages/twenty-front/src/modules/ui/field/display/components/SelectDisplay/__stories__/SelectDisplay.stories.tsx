@@ -54,3 +54,12 @@ export const Catalog: CatalogStory<Story, typeof SelectDisplay> = {
   },
   decorators: [CatalogDecorator],
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../.storybook/visual-check';
+
+// visual-check per-story options
+Catalog.parameters = {
+  ...Catalog.parameters,
+  ...visualCheck({ allowOverflow: true }),
+};

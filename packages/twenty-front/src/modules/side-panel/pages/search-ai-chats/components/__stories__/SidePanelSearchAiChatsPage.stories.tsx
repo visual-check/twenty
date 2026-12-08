@@ -844,3 +844,42 @@ export const NoChatsYet: Story = {
     ).toBeVisible();
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+SearchChats.parameters = {
+  ...SearchChats.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+Searching.parameters = {
+  ...Searching.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+LoadMoreStaysWithItsSearch.parameters = {
+  ...LoadMoreStaysWithItsSearch.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+FailedOpen.parameters = {
+  ...FailedOpen.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+FailedSearch.parameters = {
+  ...FailedSearch.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+NoChatsYet.parameters = {
+  ...NoChatsYet.parameters,
+  ...visualCheck({ disable: true }),
+};

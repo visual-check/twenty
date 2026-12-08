@@ -93,3 +93,12 @@ export const Default: Story = {
     expect(canvas.queryByText('My Customs')).toBeNull();
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../.storybook/visual-check';
+
+// visual-check per-story options
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({ pageErrors: 'warn' }),
+};

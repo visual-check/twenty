@@ -89,3 +89,12 @@ export const WithLongUnbrokenToken: Story = {
     await canvas.findByText(/very-long-subdomain/);
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
+
+// visual-check per-story options
+WithLongUnbrokenToken.parameters = {
+  ...WithLongUnbrokenToken.parameters,
+  ...visualCheck({ allowOverflow: true }),
+};

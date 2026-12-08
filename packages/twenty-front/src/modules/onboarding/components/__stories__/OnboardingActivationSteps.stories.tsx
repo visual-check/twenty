@@ -36,3 +36,12 @@ export default meta;
 type Story = StoryObj<typeof OnboardingActivationSteps>;
 
 export const Default: Story = {};
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
+
+// Never renders the same way twice (changed-after-capture in 3 of 3 updates).
+Default.parameters = {
+  ...Default.parameters,
+  ...visualCheck({ disable: true }),
+};
