@@ -6,7 +6,9 @@
     "build": "NODE_ENV=production NODE_OPTIONS=--max-old-space-size=8192 npx vite build",
     "build:sourcemaps": "NODE_ENV=production VITE_BUILD_SOURCEMAP=true NODE_OPTIONS=--max-old-space-size=8192 npx vite build",
     "start:prod": "NODE_ENV=production npx serve -s build",
-    "tsup": "npx tsup"
+    "tsup": "npx tsup",
+    "visual:check": "yarn run -T visual-check test --storybook twenty-front",
+    "visual:update": "yarn run -T visual-check update --storybook twenty-front"
   },
   "engines": {
     "node": "^26.5.1",
@@ -198,6 +200,8 @@
     "@types/js-cookie": "^3.0.3",
     "@types/json-logic-js": "^2",
     "@types/uuid": "^9.0.2",
+    "@visual-check/storybook": "0.2.6",
+    "@visual-check/storybook-addon": "0.2.6",
     "@vitejs/plugin-react-swc": "^4.3.1",
     "@vitest/browser-playwright": "^4.1.0",
     "@vitest/coverage-istanbul": "^4.1.0",
