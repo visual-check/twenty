@@ -1,0 +1,48 @@
+name: Visual check flakiness
+
+# Runs the check 10 times on the same commit.
+on:
+  push:
+    branches: [visual-check-rerun-0.2.6-flaky]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      REACT_APP_SERVER_BASE_URL: http://localhost:3000
+      NX_DAEMON: 'false'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: yarn install --immutable
+      - run: npx nx reset:env twenty-front
+      - run: |
+          npx nx storybook:build twenty-front --skip-nx-cache
+          mv packages/twenty-front/storybook-static "$RUNNER_TEMP/storybook-static"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-static
+          path: ${{ runner.temp }}/storybook-static
+
+  visual-check:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    uses: visual-check/action/.github/workflows/test.yml@v1
+    with:
+      shards: 6
+      artifact: storybook-static
+      artifact-suffix: run-${{ matrix.run }}
+      setup: |
+        yarn install --immutable
+        node_modules/.bin/http-server "$RUNNER_TEMP/storybook-static" -p 6006 -a 127.0.0.1 --silent &
+        timeout 60 bash -c 'until curl -sf http://127.0.0.1:6006/index.json > /dev/null; do sleep 1; done'
