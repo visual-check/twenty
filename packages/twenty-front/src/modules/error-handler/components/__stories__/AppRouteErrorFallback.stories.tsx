@@ -44,3 +44,12 @@ export const RouteRenderError: Story = {
     ).not.toBeInTheDocument();
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
+
+// visual-check per-story options
+RouteRenderError.parameters = {
+  ...RouteRenderError.parameters,
+  ...visualCheck({ allowOverflow: true, pageErrors: 'warn' }),
+};

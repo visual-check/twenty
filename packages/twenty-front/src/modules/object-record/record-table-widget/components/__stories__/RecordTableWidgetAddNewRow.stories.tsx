@@ -212,3 +212,12 @@ export const ReadOnlyJunction: Story = {
     ).not.toBeInTheDocument();
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
+
+// Renders the failed link's error state, which logs the GraphQL error.
+JunctionFailure.parameters = {
+  ...JunctionFailure.parameters,
+  ...visualCheck({ pageErrors: 'warn' }),
+};

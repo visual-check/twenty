@@ -8,6 +8,12 @@ import '@fontsource/inter/700.css';
 import { i18n } from '@lingui/core';
 import { I18nProvider } from '@lingui/react';
 import { type Preview } from '@storybook/react-vite';
+import { configure } from 'storybook/test';
+import {
+  waitForQuietDom,
+  waitForRequests,
+  watchRequests,
+} from '@visual-check/storybook';
 import { http, HttpResponse } from 'msw';
 import { initialize, mswLoader } from 'msw-storybook-addon';
 import { SOURCE_LOCALE } from 'twenty-shared/translations';
@@ -36,6 +42,8 @@ import { GRAY_SCALE_LIGHT, ThemeProvider } from 'twenty-ui/theme';
 import { waitForStorybookFontsLoaded } from 'twenty-ui/testing';
 // oxlint-disable-next-line no-restricted-imports
 import { messages as enMessages } from '../src/locales/generated/en';
+import { setUpForTests } from './test-setup';
+import { visualCheck } from './visual-check';
 
 i18n.load({ [SOURCE_LOCALE]: enMessages });
 i18n.activate(SOURCE_LOCALE);
@@ -96,6 +104,11 @@ initialize(
   remoteImageMockHandlers,
 );
 
+// visual-check adds StorybookTestRunner to every page's user agent; vitest doesn't.
+const isVisualCheck = navigator.userAgent.includes('StorybookTestRunner');
+
+watchRequests();
+
 // Date-aware components need a real IANA timeZone, not UserContext's default `{}`; nest a UserContext.Provider to override.
 const STORYBOOK_DEFAULT_USER_CONTEXT = {
   dateFormat: DateFormat.DAY_FIRST,
@@ -125,6 +138,14 @@ const preview: Preview = {
     RootDecorator,
   ],
 
+  async beforeAll() {
+    if (isVisualCheck) {
+      // Pages captured side by side render more slowly than under vitest.
+      configure({ asyncUtilTimeout: 5000 });
+      await setUpForTests();
+    }
+  },
+
   beforeEach: () => {
     resetJotaiStore();
   },
@@ -132,6 +153,20 @@ const preview: Preview = {
   loaders: [mswLoader, waitForStorybookFontsLoaded],
 
   parameters: {
+    ...visualCheck({
+      masks: {
+        // Example images and the iframe widget's remote pages.
+        exampleImages: { host: 'example.com' },
+        workspaceFrames: { host: 'workspace.example.com' },
+        // Video frames decode differently on each load; a host mask doesn't cover a <video> (#334).
+        videos: { selector: 'video' },
+      },
+      // Data comes in through MSW, then renders and animates in.
+      wait: async () => {
+        await waitForRequests();
+        await waitForQuietDom();
+      },
+    }),
     argos: {
       // CSS zoom combined with viewport-sized stories makes the iframe grow during capture.
       fitToContent: { zoom: 1 },

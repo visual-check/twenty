@@ -458,3 +458,30 @@ export const OpenPickerFromAddWidget: Story = {
     );
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../.storybook/visual-check';
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+SelectAndFormatText.parameters = {
+  ...SelectAndFormatText.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+DashboardSelection.parameters = {
+  ...DashboardSelection.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+ApplyColors.parameters = {
+  ...ApplyColors.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+AlignText.parameters = {
+  ...AlignText.parameters,
+  ...visualCheck({ disable: true }),
+};

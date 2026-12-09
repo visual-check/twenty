@@ -351,3 +351,24 @@ export const LoadErrorOffersRetryInsteadOfTheEmptyState: Story = {
     ).not.toBeInTheDocument();
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../.storybook/visual-check';
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+AddConnectionStartsTheOAuthFlow.parameters = {
+  ...AddConnectionStartsTheOAuthFlow.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+ReconnectStartsTheOAuthFlow.parameters = {
+  ...ReconnectStartsTheOAuthFlow.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+ProviderWithoutConnectionsOffersAConnectCard.parameters = {
+  ...ProviderWithoutConnectionsOffersAConnectCard.parameters,
+  ...visualCheck({ disable: true }),
+};

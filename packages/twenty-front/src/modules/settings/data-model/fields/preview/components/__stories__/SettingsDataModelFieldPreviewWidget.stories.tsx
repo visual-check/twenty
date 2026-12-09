@@ -148,3 +148,12 @@ export const MultiSelect: Story = {
     },
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../../../.storybook/visual-check';
+
+// visual-check per-story options
+Text.parameters = {
+  ...Text.parameters,
+  ...visualCheck({ allowOverflow: true }),
+};

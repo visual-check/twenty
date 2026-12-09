@@ -57,3 +57,12 @@ export const WithTasks: Story = {
     },
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
+
+// visual-check per-story options
+Empty.parameters = {
+  ...Empty.parameters,
+  ...visualCheck({ pageErrors: 'warn' }),
+};

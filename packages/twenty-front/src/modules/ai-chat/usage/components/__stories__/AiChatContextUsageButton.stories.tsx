@@ -290,3 +290,18 @@ export const Details: Story = {
     </UsageStory>
   ),
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+WithUserCredits.parameters = {
+  ...WithUserCredits.parameters,
+  ...visualCheck({ disable: true }),
+};
+
+// Its play fails in every run under visual-check (3 of 3 updates); it relies on twenty's Vitest setup.
+UserCreditsSpentWithoutFallback.parameters = {
+  ...UserCreditsSpentWithoutFallback.parameters,
+  ...visualCheck({ disable: true }),
+};

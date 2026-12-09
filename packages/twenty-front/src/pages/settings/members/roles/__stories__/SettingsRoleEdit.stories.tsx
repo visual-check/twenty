@@ -209,3 +209,12 @@ export const RoleAssignmentPickerLoading: Story = {
     ).not.toBeInTheDocument();
   },
 };
+
+// oxlint-disable-next-line no-restricted-imports
+import { visualCheck } from '../../../../../../.storybook/visual-check';
+
+// Never finishes loading under visual-check (3 of 3 updates): its loading state keeps changing.
+RoleAssignmentPickerLoading.parameters = {
+  ...RoleAssignmentPickerLoading.parameters,
+  ...visualCheck({ disable: true }),
+};
